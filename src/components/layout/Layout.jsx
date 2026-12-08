@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { AlertTriangle } from 'lucide-react';
@@ -5,6 +6,22 @@ import Sidebar from './Sidebar.jsx';
 import Header from './Header.jsx';
 import ToastContainer from '../common/ToastContainer.jsx';
 import { useFinance } from '../../hooks/useFinance.js';
+
+function getBackgroundClass(pathname) {
+  if (pathname === '/income' || pathname === '/recurring-income') {
+    return 'page-income';
+  }
+
+  if (pathname === '/expenses') {
+    return 'page-expenses';
+  }
+
+  if (pathname === '/reports') {
+    return 'page-reports';
+  }
+
+  return 'page-dashboard';
+}
 
 /** App shell: sidebar + header + the current page. */
 export default function Layout() {
@@ -23,21 +40,27 @@ export default function Layout() {
       <Sidebar
         collapsed={settings.sidebarCollapsed}
         mobileOpen={mobileOpen}
-        onToggleCollapse={() => updateSettings({ sidebarCollapsed: !settings.sidebarCollapsed })}
+        onToggleCollapse={() =>
+          updateSettings({ sidebarCollapsed: !settings.sidebarCollapsed })
+        }
         onCloseMobile={() => setMobileOpen(false)}
       />
-      <div className="main-area">
+
+      <div className={`main-area ${getBackgroundClass(pathname)}`}>
         <Header onOpenMenu={() => setMobileOpen(true)} />
+
         {storageFailed && (
           <div className="banner banner-warning" role="alert">
             <AlertTriangle size={17} aria-hidden="true" />
             Your browser is blocking storage, so changes will not be saved after you close this page.
           </div>
         )}
+
         <main className="page">
           <Outlet />
         </main>
       </div>
+
       <ToastContainer />
     </div>
   );

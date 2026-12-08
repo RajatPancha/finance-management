@@ -1,27 +1,33 @@
-/* ===== Design tokens: Spatial Glass ===== */
+
+/* ===== Design tokens: Light Finance Theme ===== */
 :root {
-  --bg: #0b1020;
-  --bg-raised: #131a30;
-  --glass: rgba(255, 255, 255, 0.055);
-  --glass-hover: rgba(255, 255, 255, 0.085);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-border-strong: rgba(255, 255, 255, 0.18);
+  --bg: #f5f6f1;
+  --bg-raised: #ffffff;
 
-  --text: #e7ebf7;
-  --text-muted: #98a2bf;
-  --text-faint: #6f7a99;
+  --glass: #ffffff;
+  --glass-hover: #f8faf6;
+  --glass-border: #e5e9e1;
+  --glass-border-strong: #d4ddd0;
 
-  --teal: #3fb8af;
-  --blue: #5b8def;
-  --violet: #8b7cf6;
-  --coral: #f0768b;
-  --amber: #e9b35e;
+  --text: #252d27;
+  --text-muted: #727d73;
+  --text-faint: #9ba49b;
+
+  --teal: #347653;
+  --blue: #557c9e;
+  --violet: #8172a5;
+  --coral: #c76b5b;
+  --amber: #b88738;
 
   --radius-sm: 10px;
   --radius: 16px;
-  --radius-lg: 20px;
-  --shadow: 0 10px 30px rgba(2, 6, 20, 0.35);
-  --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --radius-lg: 18px;
+
+  --shadow: 0 4px 18px rgba(35, 52, 38, 0.06);
+
+  --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui,
+    -apple-system, 'Helvetica Neue', Arial, sans-serif;
+
   --transition: 160ms ease;
 }
 
@@ -32,7 +38,7 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -44,19 +50,6 @@ body {
   font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-}
-
-/* Soft colored light behind the glass panels */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(60rem 40rem at 8% -10%, rgba(63, 184, 175, 0.16), transparent 60%),
-    radial-gradient(50rem 38rem at 100% 5%, rgba(139, 124, 246, 0.16), transparent 60%),
-    radial-gradient(55rem 40rem at 55% 115%, rgba(91, 141, 239, 0.14), transparent 60%);
 }
 
 body.modal-open {
@@ -98,31 +91,23 @@ ul {
 }
 
 ::selection {
-  background: rgba(139, 124, 246, 0.45);
+  background: rgba(52, 118, 83, 0.18);
 }
 
-/* Thin dark scrollbars */
+/* Scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  scrollbar-color: #cbd4c9 transparent;
 }
 
-/* ===== Shared building blocks ===== */
+/* ===== Shared cards ===== */
 .glass-card {
   background: var(--glass);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   padding: 22px;
   box-shadow: var(--shadow);
-  -webkit-backdrop-filter: blur(16px) saturate(130%);
-  backdrop-filter: blur(16px) saturate(130%);
   min-width: 0;
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-card {
-    background: rgba(24, 31, 54, 0.92);
-  }
 }
 
 .card-title {
@@ -186,11 +171,30 @@ ul {
   border-radius: 11px;
 }
 
-.tone-teal { background: rgba(63, 184, 175, 0.16); color: var(--teal); }
-.tone-coral { background: rgba(240, 118, 139, 0.16); color: var(--coral); }
-.tone-blue { background: rgba(91, 141, 239, 0.18); color: #86abf5; }
-.tone-violet { background: rgba(139, 124, 246, 0.18); color: #aa9dfa; }
-.tone-muted { background: rgba(255, 255, 255, 0.07); color: var(--text-muted); }
+.tone-teal {
+  background: #e7f1e9;
+  color: #347653;
+}
+
+.tone-coral {
+  background: #f8ece8;
+  color: #bd6655;
+}
+
+.tone-blue {
+  background: #eaf0f5;
+  color: #557c9e;
+}
+
+.tone-violet {
+  background: #f0edf6;
+  color: #8172a5;
+}
+
+.tone-muted {
+  background: #eef0ec;
+  color: var(--text-muted);
+}
 
 .chip {
   display: inline-flex;
@@ -209,10 +213,25 @@ td > .chip:first-child {
   margin-left: 0;
 }
 
-.chip-income { background: rgba(63, 184, 175, 0.15); color: var(--teal); }
-.chip-expense { background: rgba(240, 118, 139, 0.15); color: var(--coral); }
-.chip-muted { background: rgba(255, 255, 255, 0.08); color: var(--text-muted); }
-.chip-recurring { background: rgba(139, 124, 246, 0.16); color: #aa9dfa; }
+.chip-income {
+  background: #e7f1e9;
+  color: #347653;
+}
+
+.chip-expense {
+  background: #f8ece8;
+  color: #bd6655;
+}
+
+.chip-muted {
+  background: #eef0ec;
+  color: var(--text-muted);
+}
+
+.chip-recurring {
+  background: #f0edf6;
+  color: #8172a5;
+}
 
 .legend-dot {
   display: inline-block;
@@ -233,9 +252,9 @@ td > .chip:first-child {
 }
 
 .banner-warning {
-  background: rgba(233, 179, 94, 0.12);
-  border: 1px solid rgba(233, 179, 94, 0.35);
-  color: var(--amber);
+  background: #fbf4e7;
+  border: 1px solid #ead8b4;
+  color: #936b27;
 }
 
 @media (prefers-reduced-motion: reduce) {

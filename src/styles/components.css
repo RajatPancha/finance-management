@@ -903,3 +903,215 @@ select.field-control optgroup {
     font-size: 1.5rem;
   }
 }
+
+
+/* ===== Authentication page background ===== */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+
+  background:
+    linear-gradient(
+      rgba(245, 246, 241, 0.28),
+      rgba(245, 246, 241, 0.40)
+    ),
+    url("/finance-management/images/auth-workspace.jpg.avif")
+      center / cover no-repeat;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 16px 50px rgba(30, 50, 35, 0.16);
+  backdrop-filter: blur(8px);
+}
+
+.auth-card .btn {
+  width: 100%;
+}
+
+.auth-card h1 {
+  margin-bottom: 8px;
+}
+
+.auth-card > p {
+  color: var(--text-muted);
+}
+
+.auth-switch {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.auth-switch a {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.auth-error {
+  color: #bd5145;
+  font-size: 0.88rem;
+}
+
+
+/* ===== Text visibility fixes for light theme ===== */
+
+/* Main application text */
+body,
+.page,
+.page-stack {
+  color: #26352b;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.page-title,
+.section-title {
+  color: #203d2d;
+}
+
+/* Paragraphs and supporting text */
+p,
+label,
+small,
+.helper-text,
+.form-label,
+.description,
+.text-muted {
+  color: #56645a;
+}
+
+/* Cards and content sections */
+.card,
+.stat-card,
+.panel,
+.modal,
+.dropdown-menu {
+  color: #26352b;
+}
+
+.card h1,
+.card h2,
+.card h3,
+.card h4,
+.panel h1,
+.panel h2,
+.panel h3,
+.panel h4 {
+  color: #203d2d;
+}
+
+/* Form fields */
+input,
+select,
+textarea {
+  color: #26352b;
+  background-color: #ffffff;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #89958b;
+  opacity: 1;
+}
+
+/* Tables */
+table,
+th,
+td {
+  color: #35443a;
+}
+
+th {
+  color: #203d2d;
+}
+
+/* Preserve white text on the forest-green sidebar */
+.sidebar,
+.sidebar * {
+  color: #ffffff;
+}
+
+/* Keep muted sidebar text slightly softer */
+.sidebar .nav-link,
+.sidebar .sidebar-label {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Buttons */
+button,
+.btn {
+  color: inherit;
+}
+
+
+/* ===== Dashboard welcome text contrast ===== */
+
+.welcome-title {
+  color: #163d2a !important;
+  font-size: 2rem;
+  font-weight: 750;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+.welcome-text {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #26392d !important;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.6;
+  box-shadow: 0 2px 8px rgba(25, 50, 35, 0.08);
+}
+
+
+/* ===== Recurring income information notice ===== */
+
+.form-note-info {
+  background: #eaf2ff !important;
+  border: 1px solid #b8cbea !important;
+  color: #24466d !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.form-note-info span {
+  color: #24466d !important;
+}
+
+.form-note-info svg {
+  color: #315f91 !important;
+  flex-shrink: 0;
+}
+
+
+/* ===== Expenses page description visibility ===== */
+.page-header .page-description {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid #d5e3d7;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #26392d !important;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-shadow: none;
+}
