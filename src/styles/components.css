@@ -818,3 +818,88 @@ select.field-control optgroup {
 @media (max-width: 700px) {
   .data-actions { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* ===== Authentication Pages ===== */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px;
+  margin: auto;
+}
+
+.auth-card h1 {
+  margin: 0 0 8px;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.auth-card > p {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.auth-card .form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-card .field label {
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.auth-card .btn {
+  width: 100%;
+  justify-content: center;
+  padding: 11px 16px;
+  margin-top: 4px;
+}
+
+.auth-error {
+  margin: 0;
+  color: #ff9aac;
+  font-size: 0.85rem;
+}
+
+.auth-switch {
+  margin: 24px 0 0 !important;
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+.auth-switch a {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 16px;
+  }
+
+  .auth-card {
+    padding: 24px 20px;
+  }
+
+  .auth-card h1 {
+    font-size: 1.5rem;
+  }
+}
